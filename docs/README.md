@@ -1,0 +1,3 @@
+blok_schema-lab1
+architecture_lab3
+er_diagram_lab3
