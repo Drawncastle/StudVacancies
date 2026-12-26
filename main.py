@@ -82,45 +82,49 @@ class VacancyRepository:
 
 # REQUIREMENT FILTER — применение фильтров
 
+# REQUIREMENT FILTER — применение фильтров
+
 class RequirementFilter:
 
+    def matches(self, vacancy, filters: FilterRequest):
+        if (
+            filters.direction is not None
+            and vacancy["direction"] != filters.direction
+        ):
+            return False
+
+        if (
+            filters.experience_level is not None
+            and vacancy["experience_level"] != filters.experience_level
+        ):
+            return False
+
+        if (
+            filters.work_format is not None
+            and vacancy["work_format"] != filters.work_format
+        ):
+            return False
+
+        if (
+            filters.employment_type is not None
+            and vacancy["employment_type"] != filters.employment_type
+        ):
+            return False
+
+        if (
+            filters.search is not None
+            and filters.search.lower() not in vacancy["title"].lower()
+        ):
+            return False
+
+        return True
+
     def apply(self, vacancy_list, filters: FilterRequest):
-        result = []
-
-        for vacancy in vacancy_list:
-            if (
-                filters.direction is not None
-                and vacancy["direction"] != filters.direction
-            ):
-                continue
-
-            if (
-                filters.experience_level is not None
-                and vacancy["experience_level"] != filters.experience_level
-            ):
-                continue
-
-            if (
-                filters.work_format is not None
-                and vacancy["work_format"] != filters.work_format
-            ):
-                continue
-
-            if (
-                filters.employment_type is not None
-                and vacancy["employment_type"] != filters.employment_type
-            ):
-                continue
-
-            if (
-                filters.search is not None
-                and filters.search.lower() not in vacancy["title"].lower()
-            ):
-                continue
-
-            result.append(vacancy)
-
-        return result
+        return [
+            vacancy
+            for vacancy in vacancy_list
+            if self.matches(vacancy, filters)
+        ]
 
 
 # SEARCH SERVICE — организация процесса поиска
