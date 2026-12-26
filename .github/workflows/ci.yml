@@ -1,0 +1,37 @@
+name: CI — Проверка качества проекта
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Настройка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Проверка синтаксиса
+        run: python -m compileall -q main.py tests
+
+      - name: Запуск автоматизированных тестов
+        run: python -m pytest -v
+
+      - name: Статический анализ кода
+        run: python -m ruff check .
+
+      - name: Проверка зависимостей
+        run: |
+          python -m pip install pip-audit
+          python -m pip_audit -r requirements.txt
