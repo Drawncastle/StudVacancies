@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СтудВакансии</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>СтудВакансии</h1>
+        <a href="/">Главная</a>
+    </header>
+
+    <main>
+        <section id="catalog">
+            <h2>Найди работу для старта карьеры</h2>
+
+            <form id="filters">
+                <input type="search" id="search"
+                       placeholder="Поиск по названию вакансии"
+                       aria-label="Поиск по названию вакансии">
+
+                <h3>Фильтры</h3>
+
+                <div class="filters-grid">
+                    <label>
+                        Направление
+                        <select id="direction">
+                            <option value="">Все направления</option>
+                            <option>Аналитика</option>
+                            <option>Разработка</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Опыт работы
+                        <select id="experience_level">
+                            <option value="">Любой опыт</option>
+                            <option>Без опыта</option>
+                            <option>От 1 года</option>
+                            <option>От 3 лет</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Формат работы
+                        <select id="work_format">
+                            <option value="">Любой формат</option>
+                            <option>Удалённо</option>
+                            <option>Гибрид</option>
+                            <option>Офис</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Тип занятости
+                        <select id="employment_type">
+                            <option value="">Любая занятость</option>
+                            <option>Стажировка</option>
+                            <option>Частичная занятость</option>
+                            <option>Полная занятость</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit">Найти вакансии</button>
+                    <button type="reset" class="secondary">Сбросить фильтры</button>
+                </div>
+            </form>
+
+            <h3 id="results-title">Найденные вакансии</h3>
+            <p id="status" role="status"></p>
+            <div id="vacancies"></div>
+        </section>
+
+        <section id="details" hidden>
+            <button id="back-button" class="secondary">← Назад к каталогу</button>
+            <div id="details-content"></div>
+        </section>
+    </main>
+
+</body>
+</html>
