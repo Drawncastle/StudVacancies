@@ -11,7 +11,7 @@ from pydantic import BaseModel
 app = FastAPI(
     title="СтудВакансии API",
     description="Прототип каталога вакансий для студентов",
-    version="0.3.0"
+    version="0.4.0"
 )
 
 
